@@ -1,6 +1,7 @@
 {
   "name": "sample-project",
   "version": "1.0.0",
+  "description": "Tiny notes CLI used as the RepoDoctor example.",
   "scripts": {
     "start": "node index.js"
   }

@@ -52,6 +52,7 @@ function printHelp() {
   console.log("  repodoctor --json");
   console.log("  repodoctor --markdown --output repo-health-report.md");
   console.log("");
-  console.log("Install from GitHub:");
-  console.log("  npm install -g https://github.com/Alfredo-ctrl/repodoctor/archive/refs/heads/main.tar.gz");
+  console.log("Install from a clone:");
+  console.log("  git clone https://github.com/Alfredo-ctrl/repodoctor.git");
+  console.log("  cd repodoctor && npm link");
 }

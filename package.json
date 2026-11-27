@@ -16,7 +16,8 @@
   ],
   "scripts": {
     "check": "node --check bin/repodoctor.js && node --check src/analyzer.js && node bin/repodoctor.js examples/sample-project --json",
-    "demo": "node bin/repodoctor.js examples/sample-project"
+    "demo": "node bin/repodoctor.js examples/sample-project",
+    "test": "node --test tests/"
   },
   "keywords": [
     "developer-tools",
@@ -26,6 +27,6 @@
     "cli",
     "audit"
   ],
-  "author": "Alfredo Oliva",
+  "author": "Alfredo Ramos Olivan",
   "license": "MIT"
 }

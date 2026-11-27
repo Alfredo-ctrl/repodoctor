@@ -27,7 +27,9 @@ const ignoredDirs = new Set([".git", "node_modules", "__pycache__", "dist", "bui
 function analyzeProject(targetDir) {
   const root = path.resolve(targetDir || process.cwd());
   const files = listFiles(root);
-  const names = new Set(files.map(file => normalize(file.relative)));
+  // mapa nombre normalizado -> ruta real: findFirst tiene que devolver la ruta con su mayuscula original,
+  // si no safeRead busca "readme.md" en minusculas y en Linux no existe (README.md si)
+  const names = new Map(files.map(file => [normalize(file.relative), file.relative]));
   const readme = findFirst(names, ["readme.md", "readme.txt"]);
   const packageJson = findFirst(names, ["package.json"]);
   const pyProject = findFirst(names, ["pyproject.toml", "requirements.txt", "setup.py"]);
@@ -141,7 +143,10 @@ function readPackageScripts(packagePath) {
 }
 
 function findFirst(names, candidates) {
-  return candidates.find(candidate => names.has(candidate)) || null;
+  for (const candidate of candidates) {
+    if (names.has(candidate)) return names.get(candidate);
+  }
+  return null;
 }
 
 function normalize(value) {
